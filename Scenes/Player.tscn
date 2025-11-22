@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dk3gbafkdwkju"]
+
+[ext_resource type="Script" uid="uid://8ylgto0mc48x" path="res://Scripts/Player.cs" id="1_rpqav"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_qbkls"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rpqav"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kyqiw"]
+radius = 0.5395508
+height = 2.0827637
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_rpqav")
+
+[node name="Front" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.44573244, 0, 0, 0, 0.28654462, 0, 0, 0, 0.3203228, 0, 0.50386566, 0.46471143)
+layers = 2
+mesh = SubResource("SphereMesh_qbkls")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_rpqav")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020629883, 0)
+shape = SubResource("CapsuleShape3D_kyqiw")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.5308895, 0.14094374)
+cull_mask = 1048573
